@@ -26,7 +26,7 @@ For the ones with a 0 verification value, the reason is that a new known hash va
 * Recompile SMHasher and test again
   ```
   make -C build
-  build/SMHasher --verbose --test=VerifyAll | grep SKIP
+  build/SMHasher --verbose --test=VerifyAll | grep multiply
   ```
 * The new Verification values switched from the just entered ones back to 0.
   ```
