@@ -3,7 +3,7 @@ Note that some newer hash are self-seeded (e.g. by using the randomized address 
 
 The Verification value is calculated by hashing 255 times over messages of [0], [0,1], [0,1,2] ... [0,1,2,...,255] with a reverse seed
 255, 254, ... 0.
-Then the 256 results are rteated as array and hased with another seed, and the Verification value is the hash as uint32_t.
+Then the 256 results are treated as array buffer and hashed with another seed, and the Verification value is the hash as `uint32_t`.
 This is one of the few tests which runs with varying seeds.
 
 The test is best run by `SMHasher --verbose --test=VerifiyAll` and all available architectures. 
