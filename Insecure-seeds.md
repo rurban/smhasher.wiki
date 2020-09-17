@@ -1,5 +1,7 @@
 Some hash functions are labelled as **insecure**.
 
+Of course all hashes with less than 160 bits are insecure. They all can be trivially brute-forced in under 4 min when the seed is known. But some are even more insecure than that.
+
 For the ones with a 0 verification value, the reason is that a new known hash value can be trivially created from the previous message by just appending the calculated hash to the message. Independent of any random seed. So collisions can be trivially created, typically with the hash value 0, the first hash table bucket.
 
 # Affected: 
