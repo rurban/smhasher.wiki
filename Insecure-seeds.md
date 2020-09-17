@@ -9,10 +9,28 @@ Affected:
 * tabulation*
 
 Symptom:
-* Calulcate the Verification value: `SMHasher --verbose --test=VerifyAll`
-  e.g. `build/SMHasher --verbose --test=VerifyAll`
+# Calulcate the Verification value: `SMHasher --verbose --test=VerifyAll`
+  e.g. `build/SMHasher --verbose --test=VerifyAll | grep SKIP`
   ```
-  ...
         multiply_shift - Verification value 0x47C21D89 ....... SKIP (self- or unseeded)
    pair_multiply_shift - Verification value 0x82558D31 ....... SKIP (self- or unseeded)
+  ```
+# Edit main.cpp and add these Verification values instead of 0
+  ```
+  { multiply_shift,       64, 0, "multiply_shift", "Dietzfelbinger Multiply-shift on strings", POOR },
+  { pair_multiply_shift,  64, 0, "pair_multiply_shift", "Pair-multiply-shift", POOR },
+  =>
+  { multiply_shift,       64, 0x47C21D89, "multiply_shift", "Dietzfelbinger Multiply-shift on strings", POOR },
+  { pair_multiply_shift,  64, 0x82558D31, "pair_multiply_shift", "Pair-multiply-shift", POOR },
+
+  ```
+# Recompile SMHasher and test again
+  ```
+  make -C build
+  build/SMHasher --verbose --test=VerifyAll | grep SKIP
+  ```
+# The new Verification values switched from the just entered ones back to 0.
+  ```
+      multiply_shift - Verification value 0x00000000 ....... FAIL (Expected: 0x47C21D89)
+ pair_multiply_shift - Verification value 0x00000000 ....... FAIL (Expected: 0x82558D31)
   ```
