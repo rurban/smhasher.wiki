@@ -38,4 +38,8 @@ For the ones with a 0 verification value, the reason is that a new known hash va
 
 A different symptom is when the Verification value will always be 0x00000000, even with the given expected value 0.
 Such as with the initial tabulation hash as of commit 4751ea814177d97db29eb1fe4619cf366a71b8e5
+```
+          tabulation - Verification value 0x00000000 ....... FAIL! (should not be 0)
+        tabulation32 - Verification value 0x00000000 ....... FAIL! (should not be 0)
+```
 
