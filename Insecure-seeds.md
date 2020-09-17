@@ -2,20 +2,20 @@ Some hash functions are labelled as **insecure**.
 
 For the ones with a 0 verification value, the reason is that a new known hash value can be trivially created from the previous message by just appending the calculated hash to the message. Independent of any random seed. So collisions can be trivially created, typically with the hash value 0, the first hash table bucket.
 
-Affected: 
+# Affected: 
 * All crc* functions
 * multiply_shift, pair_multiply_shift 
 * poly_X_mersenne
 * tabulation*
 
-Symptom:
-# Calulcate the Verification value: `SMHasher --verbose --test=VerifyAll`
+# Symptom:
+* Calulcate the Verification value: `SMHasher --verbose --test=VerifyAll`
   e.g. `build/SMHasher --verbose --test=VerifyAll | grep SKIP`
   ```
         multiply_shift - Verification value 0x47C21D89 ....... SKIP (self- or unseeded)
    pair_multiply_shift - Verification value 0x82558D31 ....... SKIP (self- or unseeded)
   ```
-# Edit main.cpp and add these Verification values instead of 0
+* Edit main.cpp and add these Verification values instead of 0
   ```
   { multiply_shift,       64, 0, "multiply_shift", "Dietzfelbinger Multiply-shift on strings", POOR },
   { pair_multiply_shift,  64, 0, "pair_multiply_shift", "Pair-multiply-shift", POOR },
@@ -24,12 +24,12 @@ Symptom:
   { pair_multiply_shift,  64, 0x82558D31, "pair_multiply_shift", "Pair-multiply-shift", POOR },
 
   ```
-# Recompile SMHasher and test again
+* Recompile SMHasher and test again
   ```
   make -C build
   build/SMHasher --verbose --test=VerifyAll | grep SKIP
   ```
-# The new Verification values switched from the just entered ones back to 0.
+* The new Verification values switched from the just entered ones back to 0.
   ```
       multiply_shift - Verification value 0x00000000 ....... FAIL (Expected: 0x47C21D89)
  pair_multiply_shift - Verification value 0x00000000 ....... FAIL (Expected: 0x82558D31)
