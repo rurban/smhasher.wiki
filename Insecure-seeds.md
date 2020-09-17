@@ -52,7 +52,7 @@ You can try different values, the result will always be 0.
 
 # Polynomial hashes, like CRC
 
-They are extremely fast because mostly implemented in hardware. But it is also extremely easy to compute collisions even eith random seeds. See above.
+They are extremely fast because mostly implemented in hardware. But it is also extremely easy to compute collisions even with random seeds. See above.
 The computed test for the CRC family of hashes, as with all polynomial hashes, is still missing. I'll add it later.
 
 # There are many more reasons a hash can be labelled **insecure**
