@@ -6,7 +6,7 @@ Typical undefined behaviour (**UB**) problems
 
 Many word-wise hashes (in opposite to safe byte-wise processing)
 don't check the input buffer for proper word alignment, which will
-fail with ubsan or Sparc. word being `int32_t` or `int64_t` or even
+fail with ubsan or Sparc or old ARM CPU's. word being `int32_t` or `int64_t` or even
 more.  On some old RISC hardware this will be a BUS error, you can
 even let Intel HW generate such a bus error by setting some CPU
 flag. But generally using misaligned accesses is fine.
