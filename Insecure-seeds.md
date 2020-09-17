@@ -7,10 +7,11 @@ For the ones with a 0 verification value, the reason is that a new known hash va
 # Affected 
 * All crc* functions
 * poly_X_mersenne
-* tabulation*
+* tabulation
 
 # Symptom
-* Calulcate the Verification value: `SMHasher --verbose --test=VerifyAll`
+* Calulcate the Verification value with `--verbose --test=VerifyAll`
+
   e.g. `build/SMHasher --verbose --test=VerifyAll | grep SKIP`
   ```
         multiply_shift - Verification value 0x47C21D89 ....... SKIP (self- or unseeded)
