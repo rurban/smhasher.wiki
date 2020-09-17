@@ -48,6 +48,9 @@ You can try different values, the result will always be 0.
         tabulation32 - Verification value 0x00000000 ....... FAIL! (should not be 0)
 ```
 
-* There are many more reasons a hash can be labelled insecure. E.g. they are easily reversible, are NULL byte insensitive or have other flaws.
+* The computed test for the CRC family of hashes, as with all polynomial hashes, is still missing. I'll add it later.
+
+* There are many more reasons a hash can be labelled **insecure**. 
+They could be easily **reversible**, are NULL byte insensitive or have other flaws.
 E.g. there are known attacks on City, Murmur or Perl JenkinsOAAT, as described in the old Hash function lounge.
 TODO
