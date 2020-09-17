@@ -1,4 +1,4 @@
-* A hash function should not be reading outside the bounds of the key (causing UB).
+* A hash function should not be reading outside the bounds of the key (causing [UB](UB)).
 
 * Flipping a bit of a key should, with overwhelmingly high probability, result in a different hash.
 
