@@ -36,3 +36,6 @@ For the ones with a 0 verification value, the reason is that a new known hash va
   pair_multiply_shift - Verification value 0x00000000 ....... FAIL (Expected: 0x82558D31)
   ```
 
+A different symptom is when the Verification value will always be 0x00000000, even with the given expected value 0.
+Such as with the initial tabulation hash as of commit 4751ea814177d97db29eb1fe4619cf366a71b8e5
+
