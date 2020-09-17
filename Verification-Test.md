@@ -13,4 +13,4 @@ When a Verification value is given as 0, then the Verification value computation
 
 Some functions have different Verification values per compiler, then the hash is not considered portable (yet). This happens typically with MSVC or on big-endian, but sometimes even on 32-bit. Some hash functions have different optimized implementations per CPU feature, such as SSE2, SSE4, AVX, ... Then the hash functions need to have the same Verification values per variant (i.e. compiler switch).
 
-The result value should never be 0. This is typically the sign of an [Insecure seed](Insecure_seed)
+The result value should never be 0. This is typically the sign of an [Insecure seed](Insecure-seed)
