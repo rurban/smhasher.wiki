@@ -6,8 +6,8 @@ The Verification value is calculated by hashing 255 times over messages of [0], 
 Then the 256 results are treated as array buffer and hashed with another seed, and the Verification value is the hash as `uint32_t`.
 This is one of the few tests which runs with varying seeds.
 
-The test is best run by `SMHasher --verbose --test=VerifiyAll` and all available architectures. 
-I.e. at least 64bit and 32bit, gcc/clang and MSVC.
+The test is best run by `SMHasher --verbose --test=VerifiyAll` on all available architectures and variants.
+I.e. at least 64bit and 32bit, gcc/clang and MSVC, with or without SSE, AVX, ...
 
 When a Verification value is given as 0, then the Verification value computation is skipped, as the hash function itself does the random seeding, and the computed Verification value is not constant. I.e. highwayhash.
 
