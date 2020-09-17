@@ -1,3 +1,4 @@
+(WIP)
 Some hash functions are labelled as **insecure**.
 
 For the ones with a 0 verification value, the reason is that a new known hash value can be trivially created from the previous message by just appending the calculated hash to the message. Independent of any random seed. So collisions can be trivially created, typically with the hash value 0, the first hash table bucket.
@@ -31,6 +32,7 @@ For the ones with a 0 verification value, the reason is that a new known hash va
   ```
 * The new Verification values switched from the just entered ones back to 0.
   ```
-      multiply_shift - Verification value 0x00000000 ....... FAIL (Expected: 0x47C21D89)
- pair_multiply_shift - Verification value 0x00000000 ....... FAIL (Expected: 0x82558D31)
+       multiply_shift - Verification value 0x00000000 ....... FAIL (Expected: 0x47C21D89)
+  pair_multiply_shift - Verification value 0x00000000 ....... FAIL (Expected: 0x82558D31)
   ```
+
