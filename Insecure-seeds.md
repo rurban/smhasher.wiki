@@ -36,7 +36,7 @@ For the ones with a 0 verification value, the reason is that a new known hash va
   pair_multiply_shift - Verification value 0x00000000 ....... FAIL (Expected: 0x82558D31)
   ```
 
-* Verification value 0x00000000
+# Verification value 0x00000000
 
 A different symptom is when the Verification value will always be 0x00000000, even with the given expected value 0.
 Such as with the initial poly_X_mersenne and tabulation hashes as of commit 4751ea814177d97db29eb1fe4619cf366a71b8e5
@@ -50,9 +50,12 @@ You can try different values, the result will always be 0.
         tabulation32 - Verification value 0x00000000 ....... FAIL! (should not be 0)
 ```
 
-* The computed test for the CRC family of hashes, as with all polynomial hashes, is still missing. I'll add it later.
+# Polynomial hashes, like CRC
 
-* There are many more reasons a hash can be labelled **insecure**. 
+The computed test for the CRC family of hashes, as with all polynomial hashes, is still missing. I'll add it later.
+
+# There are many more reasons a hash can be labelled **insecure**
+
 They could be easily **reversible**, are NULL byte insensitive or have other flaws.
 E.g. there are known attacks on City, Murmur or Perl JenkinsOAAT, as described in the old Hash function lounge.
 TODO
